@@ -1,0 +1,525 @@
+html {
+    box-sizing: border-box;
+}
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+body {
+    margin: 0;
+          
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+a{text-decoration: none;}
+a:hover{text-decoration: underline;}
+  }
+
+ 
+
+
+.header{
+     max-width: 100%;
+     height: 115px;
+     display: flex;
+     flex-direction: column;
+   justify-content: center;
+      background-color: #ffffff; 
+      box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.4);
+      
+}
+/* верхушка */
+.knopki {
+   
+ max-width: 100%;
+ height: 105px;
+display: flex;
+justify-content: space-between; align-items: end;
+
+}
+
+.logo{
+    width: 14%;
+height: 105px;
+
+}
+
+.poisk{
+ width: 56%;
+height: 105px;
+display: flex; 
+
+display: flex;
+justify-content: space-between;
+align-items: center;
+
+
+form {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  width: 82%;
+  height: 42px;
+  margin-top: 32px;
+  
+}
+input[type="search"] {
+  border: none;
+  outline: none;
+  padding: 5px 10px;
+  width: 200px;
+  font-size: 20px; 
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; font-weight: bold;
+}
+button[type="submit"] {
+  background: #FF9500;
+  color: #626262;
+  border: none;
+  width: 11%;
+  height: 42px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 32px;
+  margin-right: 39px;
+  border: 1px solid #626262;
+  font-size: 20px; 
+  
+  
+}
+button[type="submit"]:hover { 
+  background: #000000; color: #FF9500; border: 1px solid #FF9500 ; 
+}
+
+}
+
+.vhod{
+     width: 30%;
+height: 105px;
+padding-top: 3px;
+display: flex; justify-content: center;
+
+div{width: 150px; height: 90px; margin-top: 10px;
+display: flex; justify-content: center; flex-direction: column; align-items: center; 
+font-size: 25px; text-align: center; font-weight: bold; 
+
+p{
+    color: rgba(0, 0, 0, 0.7); font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    margin: 0;
+}
+}
+}
+
+.novi {
+    width: 60%;
+    height: 40px;
+
+  display: flex;
+  justify-content: space-around;
+  
+
+  button{transition: transform 0.3s ease;}
+  button:hover{transform: scale(1.1);}
+}
+.novi_1{
+  display: flex; justify-content: center; max-width: 100%;}
+
+
+  button{font-size: 27px; text-align: center; font-weight: bold; background: none; border: none; font-family:  'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+main{ 
+  margin-left: 5%; margin-right: 5%; margin-bottom: 70px; display: flex; flex-direction: column; align-items: center; width: auto;
+ 
+}
+#katalog{
+  display: none;
+  position: fixed;
+  z-index: 1000;
+    width: 200px;
+    height: 230px;
+    background-color: #FFECD1;
+    margin-right: 650px;
+    margin-top: 10px;
+    border: 1px solid black;
+    border-bottom-right-radius: 5px;
+    border-bottom-left-radius: 5px;
+    
+a{color: #000000; width: 100%; font-weight: bold;
+text-decoration: none; font-size: 22px; 
+p{margin-left: 10px;}
+}
+
+a:hover{ text-decoration: underline; }
+
+
+}
+
+
+/* слайдер */
+.slider {
+  width: 100%;
+  height: 500px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+align-items: center;  
+}
+
+.slider img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  /* переход прозрачности */
+  transition: opacity 1s ease-in-out;
+}
+
+.slider img.active {
+  opacity: 1;
+}
+
+.zag{
+  width: 100%;
+  font-size: 44px; font-weight: 900; display: flex;
+}
+
+.sezon{
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+ }
+
+
+.sezon_1{
+  width: 100%;
+  height: auto;
+  display: flex;
+  margin-top: 20px;
+  flex-direction: row;
+  flex-wrap: wrap; /* Чтобы карточки переносились на новую строку */
+    gap: 90px;  
+  
+}
+
+.sezon_2{
+  width: 100%;
+  height: 770px;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row;
+  align-items: end;
+  
+}
+
+/* карточка товара */
+.karta {
+    width: 20%;
+    min-width: 270px; /* Добавьте эту строку (подберите размер под себя) */
+    height: 350px;
+    border: 1px solid rgba(131, 131, 131, 0.7);
+    border-radius: 15px;
+    transition: transform 0.3s ease;
+ position: relative;
+   z-index: 1;
+    
+}
+
+.karta_extra {
+    position: absolute;
+    top: 100%; /* Выравнивание по нижнему краю карточки */
+    left: -1px; /* Компенсация границы border: 1px */
+    right: -1px;
+    background: white;
+    border: 1px solid rgba(131, 131, 131, 0.7);
+    border-top: none; /* Чтобы не двоилась полоса между ними */
+    border-radius: 0 0 15px 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    
+    /* Скрытие */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px); /* Небольшой сдвиг для эффекта выплывания */
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+/* Появление при наведении */
+.karta:hover {
+    z-index: 100; /* Карточка должна быть выше соседей при ховере */
+    border-radius: 15px 15px 0 0; /* Убираем нижнее скругление у основной карты */
+}
+
+.karta:hover .karta_extra {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Внутренние отступы текста */
+.extra-content {
+    padding: 15px;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.4;
+}
+.karta:hover{transform: scale(1.1);}
+.karta_1{
+  width: 100%;
+  height: 13%;
+  display: flex;
+  align-items: center;
+  img{width: 32.98px; margin-left: 7px;}
+}
+
+.karta_2{
+  width: 100%;
+  height: 63%;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  align-items: center;
+  text-align: left;
+  p{font-size: 20px; font-weight: bold; margin-left: 25px;  align-self: flex-start;  margin-left: 25px;}
+  img{width: 235px;}
+}
+
+.karta_2_1{
+  width: 100%;
+  height: 63%;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  align-items: center;
+  p{font-size: 20px; font-weight: bold; margin-left: 25px; text-align: start;}
+  img{width: 150px;}
+}
+
+.karta_3{
+width: 100%;
+height: 24%;
+display: flex;
+justify-content: space-around;
+align-items: center;
+
+ p{color: #FF9500; font-size: 20px; font-weight: 900;}
+s{color: black; font-size: 20px; font-weight: 900;}
+}
+
+/* Цвет активной (закрашенной) звезды */
+.favorite-star.active {
+    color: #FF9500 !important; /* Оранжевый как у цены */
+}
+
+/* Сделаем курсор рукой при наведении */
+.favorite-star {
+    cursor: pointer;
+    display: inline-block;
+    transition: color 0.2s;
+  font-size: 46px;
+  margin-left: 5px;
+}
+
+
+.loayalnost{ width: 100%; 
+  display: flex; justify-content: center;
+  margin-top: 70px;
+img{width: 50%;}
+}
+
+footer{width: 100%; height: 150px; background-color: #000000; display: flex;
+  justify-content: space-between; 
+
+div{
+p{color: #ffffff; margin: 0; margin-left: 10%; font-size: 17px;}
+
+}
+
+}
+
+.foot1{
+  width: 18%;
+  height: 100%;
+  h1{color: #ffffff; font-size: 25px; margin-left: 10%; }
+
+}
+
+.foot2{
+  width: 30%;
+  height: 100%;
+  text-align: center;
+  margin-top: 10px;
+ P{ color: rgba(154, 154, 154, 0.7); }
+
+  
+}
+
+.foot3{ width: 21%;
+        height: 100%; 
+        h1{color: #ffffff; font-size: 25px; margin-left: 20%; }
+}
+.svaz{
+  width: 100%;
+  height: auto;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+/* магазины */
+.magazi{
+  
+  width: 100%;
+  height: 500px;
+  display: flex;
+
+}
+.mag1{
+
+  width: 50%;
+  height: 100%;
+  display: flex;
+  white-space: nowrap;
+ font-size: 27px;
+ font-weight: bold;
+flex-direction: column;
+
+ul li::marker {
+  color: #FF9500; 
+  font-weight: bold; }
+
+}
+/* вход в аккаунт */
+.main-login {
+  width: 100%;
+  height: 550px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-div {
+  margin-top: 70px;
+  border-radius: 15px;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.4);
+  background-color: rgba(255, 219, 170, 0.7);
+  width: 550px;
+  /* Увеличили высоту, чтобы влезло поле пароля */
+  height: 520px; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-div input {
+  width: 398px; 
+  height: 60px;  
+  border-radius: 5px; 
+  font-size: 28px; 
+  font-weight: 700;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.za_drive {
+  margin-top: 18px; 
+  font-size: 30px; 
+  background-color: black; 
+  width: 398px; 
+  height: 60px; 
+  color: white; 
+  border-radius: 5px; 
+  text-align: center;
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  font-weight: 700; 
+}
+
+.za_drive a {
+  text-decoration: none;
+}
+
+/* каталог */
+
+/* Цвет активной (закрашенной) звезды */
+.favorite-star.active {
+    color: #FF9500 !important; /* Оранжевый как у цены */
+}
+
+/* Сделаем курсор рукой при наведении */
+.favorite-star {
+    cursor: pointer;
+    display: inline-block;
+    transition: color 0.2s;
+  font-size: 46px;
+  margin-left: 5px;
+}
+
+.main_discounts{
+  margin-top: 50px;
+  width: 100%;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding-bottom: 50px;
+img{width: 90%; margin-top: 100px}
+
+}
+
+.knop1{display: flex;  align-items: center; align-items: center;  padding-bottom: 18px;}
+
+
+
+
+/* скролл вверх  */
+
+html {
+  /* Включает плавную прокрутку по всей странице */
+  scroll-behavior: smooth;
+}
+
+.scroll-up {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  line-height: 50px;
+  border-radius: 50%;
+  text-decoration: none;
+  font-size: 24px;
+  display: none; /* Скрыта по умолчанию, показываем через JS */
+  z-index: 1000;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.scroll-up:hover {
+  background-color: #555;
+}
+
+.scroll-up.show {
+  display: block; /* Класс для показа кнопки */
+}
+
+
+
+/* Адаптив */
+@media (max-width: 768px) {
+ 
+
+
+
+
+  }
+
+
+
+
+
