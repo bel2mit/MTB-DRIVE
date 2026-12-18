@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favorite</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body style="background-image: url('img/fon.jpg');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;">
+      <div id="header-placeholder"></div>
+    <main>
+          <!-- каталог -->
+    <div id="katalog">
+<a href="velo.html"><p>Велосипеды</p></a>
+<a href="odej.html"><p>Одежда</p></a>
+<a href="protection.html"><p>Защита</p></a>
+<a href="zap.html"><p>Запчасти для <br> велосипедов</p></a>
+
+    </div>
+<br>
+<div class="zag"> <p>Избранное</p> </div>
+
+<p style="text-decoration: underline;
+text-decoration-color: #ff9500;  text-decoration-thickness: 2px;
+">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</p>
+<br>
+<div class="sezon">
+<div class="sezon_1">
+
+<div id="fav-container" style="display: flex; flex-direction: row;
+  flex-wrap: wrap; /* Чтобы карточки переносились на новую строку */
+    gap: 90px;  "></div>
+
+</div>
+</div>
+    </main>
+<br>
+<br>
+<br>
+<br>    
+  <div id="footer-placeholder"></div>
+
+<script src="js.js">
+document.addEventListener('DOMContentLoaded', () => {
+    const container = document.querySelector('#fav-container');
+    const favorites = JSON.parse(localStorage.getItem('favorites')) || {};
+
+    if (!container) return; // Если мы не на той странице, ничего не делаем
+
+    if (Object.keys(favorites).length === 0) {
+        container.innerHTML = '<h2>Список избранного пуст</h2>';
+    } else {
+        for (let id in favorites) {
+            const newCard = document.createElement('div');
+            newCard.className = 'karta';
+            newCard.id = id;
+            newCard.innerHTML = favorites[id];
+            container.appendChild(newCard);
+
+            // Оживляем кнопку удаления в новой карточке
+            const star = newCard.querySelector('.favorite-star');
+            star.onclick = function() {
+                delete favorites[id];
+                localStorage.setItem('favorites', JSON.stringify(favorites));
+                newCard.remove();
+            };
+        }
+    }
+});
+
+    
+</script>
+<a href="#" class="scroll-up" id="scrollUp">↑</a>
+
+</body>
+</html>

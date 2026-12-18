@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body style="background-image: url('img/fon.jpg');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;">
+    <div id="header-placeholder"></div>
+<!-- мейн -->
+<main>
+      <!-- каталог -->
+    <div id="katalog">
+<a href="velo.html"><p>Велосипеды</p></a>
+<a href="odej.html"><p>Одежда</p></a>
+<a href="protection.html"><p>Защита</p></a>
+<a href="zap.html"><p>Запчасти для <br> велосипедов</p></a>
+
+    </div>
+<div class="main-login">
+<div class="login-div">
+    <p style="font-size: 38px; font-weight: 900; margin-bottom: 10px;">Вход в личный аккаунт</p>
+    
+    <!-- Обернули в форму для обработки через JS -->
+    <form id="loginForm" style="display: flex; flex-direction: column; align-items: center;">
+        <p style="font-size: 24px; font-weight: 900; width: 398px; text-align: left; margin: 5px 0;">Введите номер телефона:</p>
+        <input type="text" id="phone" name="phone" placeholder="⠀+7-(777)-777-77-77" required>
+
+        <p style="font-size: 24px; font-weight: 900; width: 398px; text-align: left; margin: 15px 0 5px 0;">Введите пароль:</p>
+        <input type="password" id="password" name="password" placeholder="⠀Пароль" required>
+
+        <!-- Текст для вывода ошибки при неверных данных -->
+        <p id="errorMessage" style="color: red; font-size: 18px; font-weight: 700; margin: 10px 0 0 0; min-height: 24px;"></p>
+
+        <!-- Изменили ссылку на кнопку-submit для работы отправки -->
+        <button type="submit" class="za_drive" style="border: none; cursor: pointer;">За драйвом!</button>
+    </form>
+</div>
+</div>
+
+</main>
+<br>
+<br>
+<br>
+<br>
+ <div id="footer-placeholder"></div>
+ 
+<script src="js.js"></script>
+<a href="#" class="scroll-up" id="scrollUp">↑</a>
+
+</body>
+</html>
